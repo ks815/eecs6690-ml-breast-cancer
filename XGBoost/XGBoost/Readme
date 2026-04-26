@@ -1,0 +1,198 @@
+XGBoost-from-Scratch Breast Cancer Diagnosis
+
+A complete reproducibility project implementing a simplified XGBoost-style Gradient Boosting classifier from scratch (without the xgboost library), and evaluating it on the Breast Cancer Wisconsin dataset using F-score feature selection and three train-test splits.
+
+The project automatically runs:
+
+F-score feature ranking
+
+9 incremental feature subsets (Model #1 – Model #9)
+
+Manual Grid Search + 10-fold CV
+
+Training a hand-written boosting classifier
+
+Collecting metrics and saving them into experiment_results.json
+
+Generating all plots and confusion matrices
+
+🔧 1. Environment Setup
+1.1 Create a virtual environment (optional but recommended)
+
+PowerShell
+
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+
+
+CMD
+
+python -m venv venv
+venv\Scripts\activate.bat
+
+1.2 Install required dependencies
+
+Once your venv is activated, run:
+
+pip install numpy pandas scikit-learn matplotlib seaborn
+
+📁 2. Project Structure
+XGBoost/
+│
+├── Data/
+│   └── breast-cancer-wisconsin.data
+│
+├── models/
+│   ├── __init__.py
+│   ├── fscore.py                 # F-score computation
+│   └── xgboost_like.py           # Hand-written boosting algorithm
+│
+├── utils/
+│   ├── __init__.py
+│   ├── metrics.py                # Accuracy, sensitivity, specificity, AUC...
+│   └── grid_search.py            # Manual grid search + 10-fold CV
+│
+├── experiments/
+│   ├── __init__.py
+│   ├── visualize_results.py          # Generates all figures from JSON
+│   └── run_experiment.py         # Runs full experiment & saves JSON results
+│
+│
+│
+└── README.md
+
+
+Each folder contains its own __init__.py so Python recognizes them as modules.
+
+▶️ 3. How to Run the Experiment
+Step 1 — Activate venv (if using)
+
+PowerShell:
+
+.\venv\Scripts\Activate.ps1
+
+
+CMD:
+
+venv\Scripts\activate.bat
+
+Step 2 — Run the full experiment pipeline
+
+From the project root directory (XGBoost/), run:
+
+python -m experiments.run_experiment
+
+
+This script will automatically:
+
+Load the dataset
+
+Compute F-scores
+
+Perform three train–test splits (50–50, 70–30, 80–20)
+
+For each split:
+
+Build Models #1–#9
+
+Run manual grid search
+
+Train final model
+
+Evaluate on test set
+
+✔ Output: experiment_results.json
+
+After running, you will see a file created:
+
+XGBoost/experiment_results.json
+
+
+This contains:
+
+F-score ranking
+
+Accuracy of 9 models for each split
+
+Complete confusion matrix and metrics for Model #5
+
+📊 4. Generate All Figures
+
+After the JSON is created, run:
+
+python visualize_results.py
+
+
+This will generate the following figures:
+
+Accuracy Curve
+
+accuracy_vs_features.png
+
+F-score Ranking Bar Plot
+
+fscore_ranking.png
+
+Confusion Matrices
+
+confusion_matrix_50-50.png
+
+confusion_matrix_70-30.png
+
+confusion_matrix_80-20.png
+
+All are high-resolution PNGs suitable for academic reports.
+
+📦 5. Output Summary
+experiment_results.json contains:
+
+F-scores per split
+
+Top feature ranking
+
+Accuracies (Model #1–#9)
+
+Model #5 metrics:
+
+Accuracy
+
+Sensitivity
+
+Specificity
+
+PPV / NPV
+
+TP / TN / FP / FN
+
+Visualization outputs:
+File	Description
+accuracy_vs_features.png	Accuracy vs #Features curve
+fscore_ranking.png	F-score feature ranking
+confusion_matrix_50-50.png	Model #5 confusion matrix
+confusion_matrix_70-30.png	Model #5 confusion matrix
+confusion_matrix_80-20.png	Model #5 confusion matrix
+❗ 6. Common Issues & Fixes
+❌ No module named 'models'
+
+➡ Make sure you have:
+
+models/__init__.py
+utils/__init__.py
+experiments/__init__.py
+
+
+And run using:
+
+python -m experiments.run_experiment
+
+❌ No module named matplotlib
+
+➡ Install:
+
+pip install matplotlib seaborn
+
+❌ FileNotFoundError: breast-cancer-wisconsin.data
+
+➡ Ensure your dataset is at:
+
+XGBoost/Data/breast-cancer-wisconsin.data
